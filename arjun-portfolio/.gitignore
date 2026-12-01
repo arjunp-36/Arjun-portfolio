@@ -3,3 +3,9 @@ dist
 .DS_Store
 *.local
 .env
+
+# Exclude the old abandoned React/Vite source files.
+# These are NOT part of the vanilla HTML/CSS/JS portfolio
+# and confuse Vercel's framework auto-detection.
+src/
+public/

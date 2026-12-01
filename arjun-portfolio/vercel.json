@@ -1,15 +1,18 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "index.html",
-      "use": "@vercel/static"
-    }
-  ],
+  "outputDirectory": ".",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "devCommand": null,
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
-    }
+    { "src": "/images/(.*)", "dest": "/images/$1" },
+    { "src": "/style.css",   "dest": "/style.css" },
+    { "src": "/main.js",     "dest": "/main.js" },
+    { "src": "/animations.js", "dest": "/animations.js" },
+    { "src": "/three-scene.js", "dest": "/three-scene.js" },
+    { "src": "/data.js",     "dest": "/data.js" },
+    { "src": "/contact-form.js", "dest": "/contact-form.js" },
+    { "src": "/(.*)",        "dest": "/index.html" }
   ]
 }

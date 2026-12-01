@@ -194,7 +194,6 @@ body.cursor-click #cursor-dot{transform:translate(-50%,-50%) scale(.6)}
 .reveal-right.visible{opacity:1;transform:translateX(0)}
 .reveal-scale{opacity:0;transform:scale(.9);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .reveal-scale.visible{opacity:1;transform:scale(1)}
-
 /* ── Buttons ─────────────────────────────────────────────── */
 .btn{
   display:inline-flex;align-items:center;gap:.5rem;
@@ -904,4 +903,77 @@ body.cursor-click #cursor-dot{transform:translate(-50%,-50%) scale(.6)}
 @media(max-width:600px){
   .cf-row{grid-template-columns:1fr}
   .cf-wrap{padding:1.5rem 1.25rem}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   VERCEL / DEPLOYMENT VISIBILITY FIXES
+   These rules ensure content is never permanently hidden.
+═══════════════════════════════════════════════════════════ */
+
+/* Hero content is always in the viewport on load.
+   Never keep it hidden — override the reveal start state. */
+#home .reveal,
+#home .reveal-left,
+#home .reveal-right,
+#home .reveal-scale {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Section headings sit at the very top of each section.
+   On mobile with small viewports, the -60px rootMargin was
+   cutting them off. Force them visible once painted. */
+.section-heading.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ensure the main content area is always visible.
+   The nav has z-index:500; sections must not go behind it. */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* On mobile, the Three.js canvas must never cover content */
+#three-canvas {
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Prevent the hero overlay from blocking clicks on mobile */
+.hero-overlay {
+  pointer-events: none;
+}
+
+/* Mobile: ensure hero grid stacks cleanly */
+@media (max-width: 768px) {
+  .hero-inner {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 2rem !important;
+    padding-top: 6rem !important;
+  }
+  .hero-btns {
+    justify-content: center !important;
+  }
+  .hero-socials {
+    justify-content: center !important;
+  }
+  .hero-tagline {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  /* Reduce the spinning ring size on small screens */
+  .hero-photo-circle {
+    width: 200px !important;
+    height: 200px !important;
+  }
+}
+
+/* Ensure all sections have minimum height so they're observable */
+section {
+  min-height: 1px;
 }

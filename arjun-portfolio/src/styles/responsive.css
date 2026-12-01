@@ -1,0 +1,41 @@
+/* ---- Responsive breakpoints ---- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --section-padding: 4.5rem 0;
+  }
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+/* Mobile landscape / small tablet */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 3.5rem 0;
+  }
+  html {
+    font-size: 15px;
+  }
+  .container {
+    padding: 0 1.25rem;
+  }
+  /* Hide 3D canvas on small screens for perf */
+  .three-canvas-mobile-hide {
+    display: none;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 480px) {
+  :root {
+    --section-padding: 3rem 0;
+  }
+  html {
+    font-size: 14px;
+  }
+  .container {
+    padding: 0 1rem;
+  }
+}

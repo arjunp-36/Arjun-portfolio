@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arjun P – Computer Science Engineer, Developer & Creator. Explore my portfolio of projects, skills and experience." />
+  <meta name="theme-color" content="#8B5CF6" />
+  <title>Arjun P — Portfolio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%238B5CF6'/><stop offset='100%25' style='stop-color:%2322D3EE'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='68' font-family='sans-serif' font-size='52' font-weight='900' text-anchor='middle' fill='white'>A</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js CDN (importmap not needed — global THREE via classic script) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+
+  <!-- EmailJS CDN — required for contact form -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- ── Custom cursor ── -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ── Scroll progress ── -->
+  <div id="scroll-progress" role="progressbar" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════════════ -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">Arjun.</a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#home"           class="active">Home</a></li>
+        <li><a href="#about"                        >About</a></li>
+        <li><a href="#skills"                       >Skills</a></li>
+        <li><a href="#projects"                     >Projects</a></li>
+        <li><a href="#education"                    >Education</a></li>
+        <li><a href="#certifications"               >Certifications</a></li>
+        <li><a href="#contact"                      >Contact</a></li>
+      </ul>
+
+      <button id="nav-hamburger" class="nav-hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════════
+       SECTIONS  (content injected by main.js)
+  ════════════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- Hero -->
+    <section id="home" aria-label="Hero">
+      <!-- Three.js canvas (optional — hidden if WebGL fails) -->
+      <canvas id="three-canvas" aria-hidden="true"></canvas>
+      <!-- JS fills the rest -->
+    </section>
+
+    <!-- About -->
+    <section id="about"           aria-label="About me"></section>
+
+    <!-- Skills -->
+    <section id="skills"          aria-label="Skills"></section>
+
+    <!-- Projects -->
+    <section id="projects"        aria-label="Projects"></section>
+
+    <!-- Education -->
+    <section id="education"       aria-label="Education"></section>
+
+    <!-- Certifications -->
+    <section id="certifications"  aria-label="Certifications"></section>
+
+    <!-- Contact -->
+    <section id="contact"         aria-label="Contact"></section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER  (content injected by main.js)
+  ════════════════════════════════════════════════════════ -->
+  <footer id="footer" aria-label="Footer"></footer>
+
+  <!-- Back to top -->
+  <button id="back-top" aria-label="Back to top">↑</button>
+
+  <!-- ════════════════════════════════════════════════════════
+       SCRIPTS  (order matters)
+  ════════════════════════════════════════════════════════ -->
+  <!-- Portfolio data -->
+  <script src="data.js"></script>
+  <!-- Section builder -->
+  <script src="main.js"></script>
+  <!-- Interactions & animations -->
+  <script src="animations.js"></script>
+  <!-- Three.js scene (runs after DOM ready; graceful fallback if WebGL missing) -->
+  <script src="three-scene.js"></script>
+  <!-- Contact form EmailJS handler -->
+  <script src="contact-form.js"></script>
+
+</body>
+</html>
